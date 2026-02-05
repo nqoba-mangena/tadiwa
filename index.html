@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fce4ec;
+            color: #880e4f;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Blurred background image */
+        .blurred-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('img/IMG_1501.jpeg'); /* Change to your preferred image */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: blur(10px) brightness(0.7);
+            opacity: 0.4;
+            z-index: -2;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header styling */
+        header {
+            padding: 30px 20px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            color: #d81b60;
+            animation: pulse 2s infinite alternate;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #ad1457;
+            margin-bottom: 30px;
+        }
+
+        /* Hearts floating in background */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            color: #f48fb1;
+            font-size: 20px;
+            animation: float 6s infinite linear;
+            opacity: 0.7;
+        }
+
+        /* Photo gallery section */
+        .photo-section {
+            padding: 40px 20px;
+            margin: 30px 0;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(5px);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #c2185b;
+        }
+
+        .photos-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .photo-frame {
+            width: 200px;
+            height: 200px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            position: relative;
+            transition: transform 0.5s ease;
+            cursor: pointer;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .photo-frame:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Question section */
+        .question-section {
+            padding: 50px 20px;
+            margin: 30px 0;
+            background: linear-gradient(135deg, rgba(248, 187, 217, 0.9), rgba(252, 228, 236, 0.9));
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+
+        .question {
+            font-size: 3rem;
+            margin-bottom: 50px;
+            color: #c2185b;
+            animation: bounce 3s infinite;
+        }
+
+        .options {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .option-btn {
+            padding: 20px 50px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            min-width: 180px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #yes-btn {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        #no-btn {
+            background-color: #f44336;
+            color: white;
+            transition: all 0.1s ease;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .option-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Celebration animation */
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+        }
+
+        .celebration-content {
+            background: linear-gradient(135deg, #f8bbd9, #fce4ec);
+            padding: 60px 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 700px;
+            width: 90%;
+            animation: popIn 0.8s ease-out;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .celebration h2 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            color: #c2185b;
+        }
+
+        .celebration p {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            color: #880e4f;
+        }
+
+        .heart-icon {
+            font-size: 5rem;
+            color: #f44336;
+            animation: heartbeat 1.2s infinite;
+            margin: 20px 0;
+        }
+
+        .close-btn {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            background-color: #c2185b;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background-color: #880e4f;
+            transform: scale(1.05);
+        }
+
+        /* Slideshow modal */
+        .slideshow-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .slideshow-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .slideshow-content {
+            width: 90%;
+            max-width: 900px;
+            height: 80vh;
+            position: relative;
+        }
+
+        .slideshow-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .slideshow-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 2.5rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .slideshow-nav:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev-btn {
+            left: 20px;
+        }
+
+        .next-btn {
+            right: 20px;
+        }
+
+        .close-slideshow {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            z-index: 2001;
+        }
+
+        .close-slideshow:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .slide-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            color: #ad1457;
+            font-size: 1.1rem;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes heartbeat {
+            0% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.1);
+            }
+            50% {
+                transform: scale(1);
+            }
+            75% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .question {
+                font-size: 2.2rem;
+            }
+            
+            .option-btn {
+                padding: 15px 30px;
+                font-size: 1.5rem;
+                min-width: 150px;
+            }
+            
+            .photo-frame {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .options {
+                gap: 20px;
+            }
+            
+            .slideshow-nav {
+                width: 50px;
+                height: 50px;
+                font-size: 2rem;
+            }
+            
+            .close-slideshow {
+                width: 40px;
+                height: 40px;
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .question {
+                font-size: 1.8rem;
+            }
+            
+            .option-btn {
+                padding: 12px 25px;
+                font-size: 1.3rem;
+                min-width: 130px;
+            }
+            
+            .photos-container {
+                gap: 15px;
+            }
+            
+            .photo-frame {
+                width: 130px;
+                height: 130px;
+            }
+            
+            .slideshow-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Blurred background -->
+    <div class="blurred-bg"></div>
+    
+    <!-- Floating hearts -->
+    <div class="heart-bg" id="heart-bg"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Welcome Tadiwa ❤️</h1>
+            <p class="subtitle"></p>
+        </header>
+        
+        <section class="photo-section">
+            <h2 class="section-title">Here are some of Our Memories Together</h2>
+            <div class="photos-container">
+                <div class="photo-frame" data-index="0">
+                    <img src="img/IMG_1501.jpeg" alt="Memory 1">
+                </div>
+                <div class="photo-frame" data-index="1">
+                    <img src="img/IMG_8805.jpeg" alt="Memory 2">
+                </div>
+                <div class="photo-frame" data-index="2">
+                    <img src="img/IMG_8040.jpeg" alt="Memory 3">
+                </div>
+                <div class="photo-frame" data-index="3">
+                    <img src="img/IMG_0179.jpeg" alt="Memory 4">
+                </div>
+                <div class="photo-frame" data-index="4">
+                    <img src="img/IMG_0212.jpeg" alt="Memory 5">
+                </div>
+                <div class="photo-frame" data-index="5">
+                    <img src="img/IMG_7811.jpeg" alt="Memory 6">
+                </div>
+                <div class="photo-frame" data-index="6">
+                    <img src="img/IMG_5067.jpeg" alt="Memory 7">
+                </div>
+                <div class="photo-frame" data-index="7">
+                    <img src="img/IMG_5088.JPG" alt="Memory 8">
+                </div>
+                <div class="photo-frame" data-index="8">
+                    <img src="img/IMG_7824.jpeg" alt="Memory 9">
+                </div>
+                <div class="photo-frame" data-index="9">
+                    <img src="img/IMG_8830.jpeg" alt="Memory 10">
+                </div>
+            </div>
+        </section>
+        
+        <section class="question-section">
+            <h2 class="question">Will You Be My Valentine?</h2>
+            <div class="options">
+                <button class="option-btn" id="yes-btn">YES!</button>
+                <button class="option-btn" id="no-btn">No</button>
+            </div>
+        </section>
+        
+        <footer>
+            <p>Made with ❤️ for Slime</p>
+        </footer>
+    </div>
+    
+    <!-- Celebration Modal -->
+    <div class="celebration" id="celebration">
+        <div class="celebration-content">
+            <div class="heart-icon">❤️</div>
+            <h2 id="celebration-title">You Said Yes! 🎉</h2>
+            <p id="celebration-message">I'm so happy! You've made me the luckiest person in the world! I can't wait to celebrate Valentine's Day with you! ❤️</p>
+            <button class="close-btn" id="close-celebration">Close</button>
+        </div>
+    </div>
+    
+    <!-- Slideshow Modal -->
+    <div class="slideshow-modal" id="slideshow-modal">
+        <button class="close-slideshow" id="close-slideshow">&times;</button>
+        <div class="slideshow-content">
+            <img class="slideshow-image" id="slideshow-image" src="" alt="Memory">
+            <button class="slideshow-nav prev-btn" id="prev-btn">❮</button>
+            <button class="slideshow-nav next-btn" id="next-btn">❯</button>
+            <div class="slide-counter" id="slide-counter">1 / 10</div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts in the background
+        const heartBg = document.getElementById('heart-bg');
+        
+        for (let i = 0; i < 30; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.opacity = Math.random() * 0.5 + 0.3;
+            heartBg.appendChild(heart);
+        }
+        
+        // Handle button interactions
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const celebration = document.getElementById('celebration');
+        const celebrationTitle = document.getElementById('celebration-title');
+        const celebrationMessage = document.getElementById('celebration-message');
+        const closeCelebrationBtn = document.getElementById('close-celebration');
+        
+        // Slideshow variables
+        const slideshowModal = document.getElementById('slideshow-modal');
+        const slideshowImage = document.getElementById('slideshow-image');
+        const closeSlideshowBtn = document.getElementById('close-slideshow');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const slideCounter = document.getElementById('slide-counter');
+        
+        // Get all images from the gallery
+        const photoFrames = document.querySelectorAll('.photo-frame');
+        const imageSources = Array.from(photoFrames).map(frame => {
+            const img = frame.querySelector('img');
+            return img.src;
+        });
+        
+        let currentSlideIndex = 0;
+        
+        // When "No" is clicked, it moves away from the cursor
+        noBtn.addEventListener('mouseover', function() {
+            const x = Math.random() * (window.innerWidth - this.offsetWidth);
+            const y = Math.random() * (window.innerHeight - this.offsetHeight);
+            
+            this.style.position = 'fixed';
+            this.style.left = x + 'px';
+            this.style.top = y + 'px';
+            
+            // Also change the text to "Yes" sometimes
+            if (Math.random() > 0.7) {
+                this.textContent = "YES!";
+                this.style.backgroundColor = "#4caf50";
+                
+                // Change it back after a moment
+                setTimeout(() => {
+                    this.textContent = "No";
+                    this.style.backgroundColor = "#f44336";
+                }, 500);
+            }
+        });
+        
+        // When "No" is clicked, it automatically changes to "Yes"
+        noBtn.addEventListener('click', function() {
+            this.textContent = "YES!";
+            this.style.backgroundColor = "#4caf50";
+            this.style.transform = "scale(1.2)";
+            
+            // Trigger celebration after a short delay
+            setTimeout(() => {
+                showCelebration("You Changed Your Mind! 💕", "I knew you'd come around! Can't wait to spend Valentine's Day with you! ❤️");
+            }, 300);
+        });
+        
+        // When "Yes" is clicked
+        yesBtn.addEventListener('click', function() {
+            showCelebration("You Said Yes! 🎉", "I'm so happy! Even though you didn't have a choice, you've made me the luckiest man in the world! I Love You Mai MWana! ❤️");
+        });
+        
+        // Function to show celebration animation
+        function showCelebration(title, message) {
+            celebrationTitle.textContent = title;
+            celebrationMessage.textContent = message;
+            celebration.style.display = 'flex';
+            
+            // Add more hearts during celebration
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = '5s';
+                    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    heart.style.color = '#f44336';
+                    heart.style.zIndex = '1001';
+                    heart.style.position = 'fixed';
+                    document.body.appendChild(heart);
+                    
+                    // Remove heart after animation completes
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 5000);
+                }, i * 100);
+            }
+        }
+        
+        // Close celebration
+        closeCelebrationBtn.addEventListener('click', function() {
+            celebration.style.display = 'none';
+        });
+        
+        // Also close celebration if clicked outside the content
+        celebration.addEventListener('click', function(e) {
+            if (e.target === celebration) {
+                celebration.style.display = 'none';
+            }
+        });
+        
+        // Slideshow functionality
+        photoFrames.forEach(frame => {
+            frame.addEventListener('click', function() {
+                const index = parseInt(this.getAttribute('data-index'));
+                currentSlideIndex = index;
+                openSlideshow();
+            });
+        });
+        
+        function openSlideshow() {
+            slideshowImage.src = imageSources[currentSlideIndex];
+            updateSlideCounter();
+            slideshowModal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+        
+        function closeSlideshow() {
+            slideshowModal.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+        
+        function showNextSlide() {
+            currentSlideIndex = (currentSlideIndex + 1) % imageSources.length;
+            slideshowImage.src = imageSources[currentSlideIndex];
+            updateSlideCounter();
+        }
+        
+        function showPrevSlide() {
+            currentSlideIndex = (currentSlideIndex - 1 + imageSources.length) % imageSources.length;
+            slideshowImage.src = imageSources[currentSlideIndex];
+            updateSlideCounter();
+        }
+        
+        function updateSlideCounter() {
+            slideCounter.textContent = `${currentSlideIndex + 1} / ${imageSources.length}`;
+        }
+        
+        // Event listeners for slideshow controls
+        closeSlideshowBtn.addEventListener('click', closeSlideshow);
+        prevBtn.addEventListener('click', showPrevSlide);
+        nextBtn.addEventListener('click', showNextSlide);
+        
+        // Close slideshow when clicking outside the image
+        slideshowModal.addEventListener('click', function(e) {
+            if (e.target === slideshowModal) {
+                closeSlideshow();
+            }
+        });
+        
+        // Keyboard navigation for slideshow
+        document.addEventListener('keydown', function(e) {
+            if (slideshowModal.classList.contains('active')) {
+                if (e.key === 'Escape') {
+                    closeSlideshow();
+                } else if (e.key === 'ArrowRight') {
+                    showNextSlide();
+                } else if (e.key === 'ArrowLeft') {
+                    showPrevSlide();
+                }
+            }
+        });
+        
+        // Add click effect to photo frames
+        photoFrames.forEach(frame => {
+            frame.addEventListener('click', function() {
+                this.style.transform = 'scale(1.1) rotate(3deg)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
